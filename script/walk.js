@@ -1,4 +1,5 @@
 let ninja = document.getElementById("ninja");
+let hill = document.querySelectorAll(".hill")[0];
 
 let left = 0;
 
@@ -58,8 +59,9 @@ jumpNinja = () =>{
     }
 
     else if (ninja.classList = "ninja_jump"){
-        ninja.style.bottom = ninjaBottom + 150 + "px";
+        ninja.style.bottom = Math.floor(ninja.getBoundingClientRect().bottom) + 150 + "px";
     }
+    
 }
 
 cooldown = false
@@ -86,8 +88,14 @@ ninjaDash = () =>{
 
 jumpBtn.onclick = function(){
     jumpNinja();
+<<<<<<< HEAD
 }
 
 dashBtn.onclick = function(){
     ninjaDash();
+=======
+    console.log(`hill:${hill.getBoundingClientRect().left}`)
+    console.log(`ninja:${ninja.getBoundingClientRect().left}`)
+    console.log(`ninjaJP:${ninja.getBoundingClientRect().bottom}`)
+>>>>>>> 44cc5b603c2908ade7e3069563bc9b7af4c631f8
 }

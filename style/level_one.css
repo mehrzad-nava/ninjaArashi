@@ -83,6 +83,7 @@
     background:url(../img/level_one/co1.png)repeat-x 0 472px, 
     url(../img/level_one/co2.png) repeat-x 20px 460px,
     url(../img/level_one/codai2.png) repeat-x 0 455px / 300px;
+    
 }
 
 .black_floor{
@@ -124,6 +125,12 @@
 .ninja_jump {
     animation: ninjaJump 0.8s linear;
 }
+
+.ninja_dash {
+    background: url(../img/ninjaFrames/Martial\ Hero/Sprites/dash.gif) 10% -200% / 350px;
+    width: 250px;
+}
+
 
 @keyframes ninjaJump {
     0%{

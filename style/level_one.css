@@ -77,17 +77,17 @@
 .floor {
     position: absolute;
     width: 3000%;
-    height: 30%;
+    height: 100%;
     z-index: -1;
     bottom: 0;  
-    background:url(../img/level_one/co1.png)repeat-x 0 2px,
-    url(../img/level_one/co2.png) repeat-x 10px -1px,
-    url(../img/level_one/codai2.png) 0 -10px / 300px;
+    background:url(../img/level_one/co1.png)repeat-x 0 472px, 
+    url(../img/level_one/co2.png) repeat-x 20px 460px,
+    url(../img/level_one/codai2.png) repeat-x 0 455px / 300px;
 }
 
 .black_floor{
     background: #000;
-    height: 88%;
+    height: 180px;
     position: absolute;
     width: 3000%;
     bottom: 0;

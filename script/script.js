@@ -112,7 +112,7 @@ playBtn.addEventListener("click", () => {
         levelAudio.volume = 0.7;
         levelContainer.style.display = "block";
         levelOne.style.display = "block";
-    }, 2000);
+    }, 100);
 });
 
 backToMM.addEventListener("click", () => {

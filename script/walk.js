@@ -1,4 +1,5 @@
 let ninja = document.getElementById("ninja");
+let hill = document.querySelectorAll(".hill")[0];
 
 let left = 0;
 
@@ -58,8 +59,9 @@ jumpNinja = () =>{
     }
 
     else if (ninja.classList = "ninja_jump"){
-        ninja.style.bottom = ninjaBottom + 150 + "px";
+        ninja.style.bottom = Math.floor(ninja.getBoundingClientRect().bottom) + 150 + "px";
     }
+    
 }
 
 // window.addEventListener("keydown", (e) => {
@@ -70,4 +72,7 @@ jumpNinja = () =>{
 
 jumpBtn.onclick = function(){
     jumpNinja();
+    console.log(`hill:${hill.getBoundingClientRect().left}`)
+    console.log(`ninja:${ninja.getBoundingClientRect().left}`)
+    console.log(`ninjaJP:${ninja.getBoundingClientRect().bottom}`)
 }

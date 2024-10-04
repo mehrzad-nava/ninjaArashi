@@ -2,7 +2,6 @@ let ninja = document.getElementById("ninja");
 let hill = document.querySelectorAll(".hill")[0];
 
 let left = 0;
-
 let leftBg = 0
 
 ninjaMoveAnim = (num) =>{
@@ -13,8 +12,6 @@ ninjaStopMove = (removeVar, addVar) =>{
     ninja.classList.remove(`${removeVar}`);
     ninja.classList.add(`${addVar}`);
 }
-
-
 
 document.onkeydown = (e) => {
     e = e || window.event;
@@ -44,8 +41,6 @@ document.onkeydown = (e) => {
         //     console.log("mmd")
         // }
     } 
-
-    
 
     else if (e.keyCode == "65" && left != 0) {
         left += 15;
@@ -86,30 +81,24 @@ jumpNinja = () =>{
 
 let cooldown = false
 
-ninjaDash = () =>{
+ability = (x,y,z) =>{
     if (cooldown == false) {
-        ninja.classList.add('ninja_dash')
+        x.classList.add(y)
         cooldown = true
-        floor.style.left += -300 + 'px'
 
         setTimeout(() => {
-            ninja.classList.remove("ninja_dash");
+            x.classList.remove(y);
             cooldown = false
-        }, 500);
+        }, z);
     }
+}
 
+ninjaDash = () =>{
+    ability(ninja , 'ninja_dash' , 500 )
 }
 
 ninjaChangeShape = () =>{
-    if (cooldown == false) {
-        ninja.classList.add('ninja_changeShape')
-        cooldown = true
-
-        setTimeout(() => {
-            ninja.classList.remove("ninja_changeShape");
-            cooldown = false
-        }, 3000);
-    }
+    ability(ninja , 'ninja_changeShape' , 3000 )
 }
 
 shurikenThrow = () =>{
@@ -127,22 +116,12 @@ shurikenThrow = () =>{
     }
 }
 
-// window.addEventListener("keydown", (e) => {
-//     if(e.keyCode == 32){
-//         jumpNinja();
-//     }
-// })
-
 jumpBtn.onclick = function(){
     jumpNinja();
 }
 
 dashBtn.onclick = function(){
     ninjaDash();
-
-    console.log(`hill:${hill.getBoundingClientRect().left}`)
-    console.log(`ninja:${ninja.getBoundingClientRect().left}`)
-    console.log(`ninjaJP:${ninja.getBoundingClientRect().bottom}`)
 }
 
 changeShapeBtn.onclick = function() {

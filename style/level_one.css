@@ -114,7 +114,6 @@
 .ninja {
     width: 100px;
     height: 190px;
-    background: no-repeat center / cover;
     z-index: 1;
     position: absolute;
     bottom: 173px;
@@ -122,8 +121,31 @@
     transition: bottom 0.3s;
     filter: brightness(0);
     background:  no-repeat 0 70px / contain;
-    
 }
+
+#shuriken {
+    background: url(../img/shuriken.png) no-repeat 50% / contain;
+    filter: brightness(0);
+    border-radius: 25px;
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    bottom: 220px;
+    left: 130px;
+    display: none;
+}
+
+.shuriken_throw {
+    animation: shurikenThrow .7s linear;
+}
+
+@keyframes shurikenThrow {
+    100%{
+        left: 1200px;
+        transform: rotate(360deg);
+    }
+}
+
 .ninja_stand_right {
     background-image: url(../img/ninjaFrames/Martial\ Hero/Sprites/idle.gif);
 }
@@ -139,6 +161,10 @@
 .ninja_dash {
     background: url(../img/ninjaFrames/Martial\ Hero/Sprites/dash.gif) 10% -200% / 350px;
     width: 250px;
+}
+
+.ninja_changeShape {
+    background: url(../img/treelog.png) no-repeat 65% 100px / 70px;
 }
 
 

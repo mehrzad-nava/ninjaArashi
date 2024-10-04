@@ -1,17 +1,19 @@
 const PlayBottom = document.querySelector("#firstStartPage > .PlayBottom");
 const mapSliderGallery = document.querySelector("#mapSlider > .gallery");
-const mapMoveRightBtn = document.querySelector(
-    "#levelSelect > .mapMoveRightBtn"
-);
+const mapMoveRightBtn = document.querySelector("#levelSelect > .mapMoveRightBtn");
 const mapMoveLeftBtn = document.querySelector("#levelSelect > .mapMoveLeftBtn");
 const MainMenuLevels = document.querySelectorAll(".unlocked");
-const allClick = document.querySelectorAll(".clickSound")
+const allClick = document.querySelectorAll(".clickSound");
 
 allClick.forEach((allClick) => {
     allClick.addEventListener("click", () => {
         auAllClick.play();
     });
 });
+
+display = (objectName,content) =>{
+    objectName.style.display = content;
+}
 
 auEvent1.play();
 auMenu.volume = 0.7;
@@ -21,8 +23,7 @@ PlayBottom.onclick = () => {
     levelSelect.className = "show";
     auMenu.play();
     auEvent1.pause();
-    mapMoveLeftBtn.style.display = "none";
-    mapMoveRightBtn.style.display = "block";
+
 };
 
 var mapSliderposition = 0;
@@ -33,12 +34,8 @@ mapRight = () => {
 };
 
 mapMoveRightBtn.onclick = () => {
-    if (mapSliderposition > -200) {
+    if (mapSliderposition > -300) {
         mapRight();
-        mapMoveLeftBtn.style.display = "block";
-    } else if ((mapSliderposition = -200)) {
-        mapRight();
-        mapMoveRightBtn.style.display = "none";
     }
 };
 
@@ -48,11 +45,7 @@ mapLeft = () => {
 };
 
 mapMoveLeftBtn.onclick = () => {
-    if (mapSliderposition < -100) {
-        mapLeft();
-        mapMoveRightBtn.style.display = "block";
-    } else if ((mapSliderposition = -100)) {
-        mapMoveLeftBtn.style.display = "none";
+    if (mapSliderposition < 0) {
         mapLeft();
     }
 };
@@ -61,10 +54,10 @@ MainMenuLevels.forEach((MainMenuLevels) => {
     MainMenuLevels.addEventListener("click", () => {
         if (MainMenuLevels.className === "unlocked") {
             MainMenuLevels.className = "selected";
-            playBtn.style.display = "block";
+            display(playBtn , "block");
         } else if (MainMenuLevels.className === "selected") {
             MainMenuLevels.className = "unlocked";
-            playBtn.style.display = "none";
+            display(playBtn , "none");
         }
     });
 });
@@ -72,7 +65,8 @@ MainMenuLevels.forEach((MainMenuLevels) => {
 settings.onclick = () => {
     settingsMenu.classList.replace("hide", "show");
     levelSelect.className = "hide";
-    playBtn.style.display = "none";
+    display(playBtn , "none");
+
 
     MainMenuLevels.forEach((MainMenuLevels) => {
         MainMenuLevels.className = "unlocked";
@@ -101,8 +95,8 @@ musicChange.onclick = () => {
 // level one
 
 playBtn.addEventListener("click", () => {
-    mainMenu.style.display = "none";
-    loading.style.display = "block";
+    display(mainMenu , "none");
+    display(loading , "block");
     auEvent1.pause();
     auMenu.pause();
     auMenu.currentTime = 0;
@@ -116,14 +110,14 @@ playBtn.addEventListener("click", () => {
 });
 
 backToMM.addEventListener("click", () => {
-    loading.style.display = "block";
-    levelContainer.style.display = "block";
-    levelOne.style.display = "none";
+    display(loading , "block");
+    display(levelContainer , "block");
+    display(levelOne , "none");
     levelAudio.pause();
     pauseMenu.classList.replace("show", "hide");
     setTimeout(() => {
-        mainMenu.style.display = "block";
-        loading.style.display = "none";
+        display( mainMenu, "block");
+        display(loading , "none");
         auMenu.play();
     }, 500);
 });

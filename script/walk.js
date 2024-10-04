@@ -14,9 +14,11 @@ ninjaStopMove = (removeVar, addVar) =>{
     ninja.classList.add(`${addVar}`);
 }
 
+
+
 document.onkeydown = (e) => {
     e = e || window.event;
-
+    var hillPosition = hill.getBoundingClientRect();
     if (e.keyCode == "68") {
         left -= 15;
         leftBg -= 3;
@@ -26,17 +28,28 @@ document.onkeydown = (e) => {
 
         ninjaMoveAnim(1)
         ninjaStopMove(["ninja_stand_right", "ninja_stand_left"], ["ninja_walk_right"])
-    } else if (e.keyCode == "65" && left != 0) {
+
+        var hillPosition = hill.getBoundingClientRect();
+        var ninjaPosition = ninja.getBoundingClientRect();
+        
+        // console.log(`hill left:${hill.getBoundingClientRect().left}`)
+        // console.log(`ninja left:${ninja.getBoundingClientRect().left}`)
+        // console.log(`ninja bottom:${ninja.getBoundingClientRect().bottom}`)
+
+        if(hillPosition.left <= 810 && hillPosition.left >= 460 && ninjaPosition.bottom <= 522){
+            console.log("mmd")
+        }
+    } 
+
+    
+
+    else if (e.keyCode == "65" && left != 0) {
         left += 15;
         leftBg += 3;
 
         floor.style.left = left + "px";
         levelOneBg.style.left = leftBg + "px";
 
-        ninjaMoveAnim(-1)
-        ninjaStopMove(["ninja_stand_right", "ninja_stand_left"], ["ninja_walk_right"])
-    }
-    else if (e.keyCode == "65") {
         ninjaMoveAnim(-1)
         ninjaStopMove(["ninja_stand_right", "ninja_stand_left"], ["ninja_walk_right"])
     }
@@ -57,11 +70,14 @@ jumpNinja = () =>{
             ninja.classList.remove("ninja_jump");
         }, 800);
     }
-
-    else if (ninja.classList = "ninja_jump"){
-        ninja.style.bottom = Math.floor(ninja.getBoundingClientRect().bottom) + 150 + "px";
+    var hillPosition = hill.getBoundingClientRect();
+    if(hillPosition.left <= 900 && hillPosition.left >= 465 ){
+        console.log("hello")
+        ninja.style.bottom = "320px"
+        setTimeout(() => {
+            ninja.classList.remove("ninja_jump");
+        }, 400);
     }
-    
 }
 
 cooldown = false
@@ -88,7 +104,6 @@ ninjaDash = () =>{
 
 jumpBtn.onclick = function(){
     jumpNinja();
-
 }
 
 dashBtn.onclick = function(){
@@ -97,5 +112,4 @@ dashBtn.onclick = function(){
     console.log(`hill:${hill.getBoundingClientRect().left}`)
     console.log(`ninja:${ninja.getBoundingClientRect().left}`)
     console.log(`ninjaJP:${ninja.getBoundingClientRect().bottom}`)
-
 }

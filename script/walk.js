@@ -29,16 +29,20 @@ document.onkeydown = (e) => {
         ninjaMoveAnim(1)
         ninjaStopMove(["ninja_stand_right", "ninja_stand_left"], ["ninja_walk_right"])
 
-        var hillPosition = hill.getBoundingClientRect();
-        var ninjaPosition = ninja.getBoundingClientRect();
+        var hillPosition = window.getComputedStyle(hill).getPropertyValue("left");
+        var floorPosition = window.getComputedStyle(floor).getPropertyValue("left");
+
+        // console.log(window.getComputedStyle(hill).getPropertyValue("left"));
+        // console.log(window.getComputedStyle(ninja).getPropertyValue("left"));
+        // console.log(window.getComputedStyle(floor).getPropertyValue("left"));
         
         // console.log(`hill left:${hill.getBoundingClientRect().left}`)
         // console.log(`ninja left:${ninja.getBoundingClientRect().left}`)
         // console.log(`ninja bottom:${ninja.getBoundingClientRect().bottom}`)
 
-        if(hillPosition.left <= 810 && hillPosition.left >= 460 && ninjaPosition.bottom <= 522){
-            console.log("mmd")
-        }
+        // if(hillPosition + floorPosition > 0){
+        //     console.log("mmd")
+        // }
     } 
 
     
@@ -86,14 +90,25 @@ ninjaDash = () =>{
     if (cooldown == false) {
         ninja.classList.add('ninja_dash')
         cooldown = true
-        floor.style.left += -350 + 'px'
 
         setTimeout(() => {
             ninja.classList.remove("ninja_dash");
             cooldown = false
-        }, 600);
+        }, 500);
     }
 
+}
+
+ninjaChangeShape = () =>{
+    if (cooldown == false) {
+        ninja.classList.add('ninja_changeShape')
+        cooldown = true
+
+        setTimeout(() => {
+            ninja.classList.remove("ninja_changeShape");
+            cooldown = false
+        }, 3000);
+    }
 }
 
 // window.addEventListener("keydown", (e) => {
@@ -108,7 +123,8 @@ jumpBtn.onclick = function(){
 
 dashBtn.onclick = function(){
     ninjaDash();
-    console.log(`hill:${hill.getBoundingClientRect().left}`)
-    console.log(`ninja:${ninja.getBoundingClientRect().left}`)
-    console.log(`ninjaJP:${ninja.getBoundingClientRect().bottom}`)
+}
+
+changeShapeBtn.onclick = function() {
+    ninjaChangeShape();
 }

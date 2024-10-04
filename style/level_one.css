@@ -114,7 +114,6 @@
 .ninja {
     width: 100px;
     height: 190px;
-    background: no-repeat center / cover;
     z-index: 1;
     position: absolute;
     bottom: 173px;
@@ -139,6 +138,10 @@
 .ninja_dash {
     background: url(../img/ninjaFrames/Martial\ Hero/Sprites/dash.gif) 10% -200% / 350px;
     width: 250px;
+}
+
+.ninja_changeShape {
+    background: url(../img/level_one/binh1.png) no-repeat 52% 110px / 45px;
 }
 
 

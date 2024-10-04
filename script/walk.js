@@ -80,6 +80,22 @@ jumpNinja = () =>{
     }
 }
 
+cooldown = false
+
+ninjaDash = () =>{
+    if (cooldown == false) {
+        ninja.classList.add('ninja_dash')
+        cooldown = true
+        floor.style.left += -350 + 'px'
+
+        setTimeout(() => {
+            ninja.classList.remove("ninja_dash");
+            cooldown = false
+        }, 600);
+    }
+
+}
+
 // window.addEventListener("keydown", (e) => {
 //     if(e.keyCode == 32){
 //         jumpNinja();
@@ -88,5 +104,11 @@ jumpNinja = () =>{
 
 jumpBtn.onclick = function(){
     jumpNinja();
-    
+}
+
+dashBtn.onclick = function(){
+    ninjaDash();
+    console.log(`hill:${hill.getBoundingClientRect().left}`)
+    console.log(`ninja:${ninja.getBoundingClientRect().left}`)
+    console.log(`ninjaJP:${ninja.getBoundingClientRect().bottom}`)
 }
